@@ -30,7 +30,7 @@ NETZSCH の測定ソフトが TMA 測定 PC（Windows）に書き出した結果
 2. `config.example.json` を `config.json` という名前で写し、次の 2 か所を直す（メモ帳で可。`\` は `\\` と書く）
    - `api`: Manager PC の IP アドレスとポート 5611（例 `http://<manager-pc-ip>:5611`）
    - `watches[0].folder`: 結果の保存先フォルダ（AutoTMA の保存先 `C:\\path\\to\\AutoTMA`。直下だけを見るので、
-     月ごとの `backup\\` は送らない。共用 PC なので `C:\\NETZSCH\\Proteus80\\data` は見ない（他の利用者の測定が入っている））
+     サブフォルダは送らない。共用 PC なので `C:\\NETZSCH\\Proteus80\\data` は見ない（他の利用者の測定が入っている））
 3. 取り込みトークンを `token.txt` として同じフォルダに保存する（1 行だけ）
 4. スタートメニューで PowerShell を右クリック →「管理者として実行」し、次を打つ
 
