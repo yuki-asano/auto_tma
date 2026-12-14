@@ -1,0 +1,17 @@
+{
+  "_comment": "TMA PC. One measurement exports several files that share a name (ExpDat_<name>.csv, <name>.ngb-sl8, ...); stem_regex groups them into one bundle. Set folder to the NETZSCH export folder on this PC.",
+  "api": "http://<manager-pc-ip>:5611",
+  "token_file": "token.txt",
+  "collector_id": "tma-pc",
+  "state_dir": "state",
+  "settle_seconds": 300,
+  "watches": [
+    {
+      "instrument": "tma",
+      "mode": "stem",
+      "folder": "C:\\NETZSCH\\export",
+      "patterns": ["*"],
+      "stem_regex": "^(?:Exp(?:Dat|Res|All)_|Prn(?:Par|Dat|Res)_)?(?P<stem>.+?)(?:-\\d+)?\\.[^.]+$"
+    }
+  ]
+}

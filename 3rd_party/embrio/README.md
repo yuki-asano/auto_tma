@@ -8,6 +8,7 @@ AutoTMA の測定シーケンスを**別 PC から起動・監視する**ため�
 | --- | --- |
 | `scripts/auto_tma_http_server.py` | `auto_tma.auto_tma_main.main()` を JSON/HTTP で包む ROS ノード |
 | `launch/auto_tma_http_server.launch` | 上記ノードだけを起動する launch ファイル |
+| `emabase-collector/` | TMA 測定 PC（Windows）に溜まる結果ファイルを embrio 側へ送る常駐スクリプト。測定 PC に入れる（手順は同フォルダの README） |
 
 Python 3.8 の標準ライブラリのみで実装しており、追加の依存パッケージはありません。
 
