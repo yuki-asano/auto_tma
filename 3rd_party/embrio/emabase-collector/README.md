@@ -29,7 +29,8 @@ NETZSCH の測定ソフトが TMA 測定 PC（Windows）に書き出した結果
 1. このフォルダ（`emabase-collector`）を測定 PC の `C:\emabase-collector` へコピーする
 2. `config.example.json` を `config.json` という名前で写し、次の 2 か所を直す（メモ帳で可。`\` は `\\` と書く）
    - `api`: Manager PC の IP アドレスとポート 5611（例 `http://<manager-pc-ip>:5611`）
-   - `watches[0].folder`: 結果の保存先フォルダ（例 `C:\\NETZSCH\\export`）
+   - `watches[0].folder`: 結果の保存先フォルダ（AutoTMA の保存先 `C:\\path\\to\\AutoTMA`。直下だけを見るので、
+     月ごとの `backup\\` は送らない。共用 PC なので `C:\\NETZSCH\\Proteus80\\data` は見ない（他の利用者の測定が入っている））
 3. 取り込みトークンを `token.txt` として同じフォルダに保存する（1 行だけ）
 4. スタートメニューで PowerShell を右クリック →「管理者として実行」し、次を打つ
 
@@ -74,6 +75,15 @@ embrio 側の画面（データ → 収集の状態）にも、この PC（`tma-
 - `config.json` や `token.txt` を直したら、手順 4 のコマンドをもう一度実行する（動いているものを止めて登録し直す）
 - 外すとき: `powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Uninstall`
   （タスクを消して止めるだけで、`python\`・送った記録・ログは残る。不要ならフォルダごと消してよい）
+
+### 見張るフォルダを変えるとき
+
+1. `config.json` の `folder` を新しいフォルダに直す（`\` は `\\` と書く。フォルダが無いと手順 4 が止まる）
+2. 手順 4 のコマンドをもう一度実行する（動いている collector を止め、新しいフォルダで 1 回送ってから登録し直す）
+
+- **新しいフォルダに既にある結果は、最初の 1 回ですべて送ります。**中身が既に embrio 側にあるファイルは転送を省きますが、
+  新しい場所のファイルとして別に記録されます（同じ結果を別のフォルダへ移すと 2 件に見える）
+- 前のフォルダの送った記録は `state\` に残りますが、害はありません。前のフォルダはもう見ません
 
 ## うまくいかないとき
 

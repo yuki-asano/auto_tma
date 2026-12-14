@@ -1,5 +1,5 @@
 {
-  "_comment": "TMA PC. One measurement exports several files that share a name (ExpDat_<name>.csv, <name>.ngb-sl8, ...); stem_regex groups them into one bundle. Set folder to the NETZSCH export folder on this PC.",
+  "_comment": "TMA PC. One measurement exports several files that share a name (ExpDat_<name>.csv, <name>.ngb-sl8, ...); stem_regex groups them into one bundle. folder is where AutoTMA saves (only its top level is watched, so the monthly backup subfolders are not sent); the PC is shared, so do not watch Proteus80\\data.",
   "api": "http://<manager-pc-ip>:5611",
   "token_file": "token.txt",
   "collector_id": "tma-pc",
@@ -9,8 +9,10 @@
     {
       "instrument": "tma",
       "mode": "stem",
-      "folder": "C:\\NETZSCH\\export",
-      "patterns": ["*"],
+      "folder": "C:\\path\\to\\AutoTMA",
+      "patterns": [
+        "*"
+      ],
       "stem_regex": "^(?:Exp(?:Dat|Res|All)_|Prn(?:Par|Dat|Res)_)?(?P<stem>.+?)(?:-\\d+)?\\.[^.]+$"
     }
   ]
